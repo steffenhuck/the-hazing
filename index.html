@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>THE HAZING</title>
+  <script data-goatcounter="https://steffenhuck.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    :root {
+      --black:       #080400;
+      --coal:        #110a02;
+      --ember:       #2a0f00;
+      --deep-amber:  #6b2500;
+      --amber:       #c45000;
+      --fire:        #e86000;
+      --hot:         #ff7a00;
+      --flame-tip:   #ffaa00;
+      --cream:       #fdf0d5;
+      --ash:         #c8b89a;
+    }
+
+    html {
+      height: 100%;
+    }
+
+    body {
+      min-height: 100%;
+      font-family: 'IM Fell English', Georgia, serif;
+      color: var(--cream);
+      background-color: var(--black);
+
+      /* Fire field: dark at top, erupts in the middle, darkens again below */
+      background-image:
+        radial-gradient(ellipse 60% 30% at 38% 52%, var(--hot) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 20% at 70% 58%, var(--amber) 0%, transparent 65%),
+        radial-gradient(ellipse 30% 15% at 20% 62%, var(--fire) 0%, transparent 60%),
+        radial-gradient(ellipse 80% 40% at 50% 55%, var(--deep-amber) 0%, transparent 80%),
+        radial-gradient(ellipse 90% 25% at 50% 65%, var(--ember) 0%, transparent 85%),
+        linear-gradient(
+          to bottom,
+          var(--black)   0%,
+          var(--coal)    12%,
+          var(--ember)   28%,
+          var(--deep-amber) 42%,
+          var(--amber)   52%,
+          var(--ember)   65%,
+          var(--coal)    80%,
+          var(--black)   100%
+        );
+
+      background-attachment: fixed;
+      line-height: 1.7;
+    }
+
+    /* Noise grain overlay for texture */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.08'/%3E%3C/svg%3E");
+      background-size: 200px 200px;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.35;
+      mix-blend-mode: overlay;
+    }
+
+    .page {
+      position: relative;
+      z-index: 1;
+      max-width: 680px;
+      margin: 0 auto;
+      padding: 7rem 2.5rem 6rem;
+    }
+
+    /* ── HEADER ── */
+    header {
+      margin-bottom: 4.5rem;
+    }
+
+    h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(5rem, 18vw, 10rem);
+      line-height: 0.9;
+      letter-spacing: 0.04em;
+      color: var(--flame-tip);
+      text-shadow:
+        0 0 20px var(--hot),
+        0 0 60px var(--amber),
+        0 0 120px var(--deep-amber),
+        2px 2px 0px var(--black);
+      margin-bottom: 0.6rem;
+    }
+
+    .subtitle {
+      font-family: 'IM Fell English', serif;
+      font-style: italic;
+      font-size: 1.15rem;
+      color: var(--ash);
+      letter-spacing: 0.06em;
+      margin-bottom: 2.8rem;
+    }
+
+    .cast-heading {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.85rem;
+      letter-spacing: 0.25em;
+      color: var(--amber);
+      text-transform: uppercase;
+      margin-bottom: 0.6rem;
+    }
+
+    .cast {
+      list-style: none;
+      font-size: 1rem;
+      color: var(--ash);
+      line-height: 1.9;
+    }
+
+    /* ── SCENE DIVIDERS ── */
+    .scene {
+      margin-top: 4rem;
+    }
+
+    .scene-heading {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.4rem;
+      letter-spacing: 0.2em;
+      color: var(--amber);
+      text-shadow: 0 0 18px var(--deep-amber);
+      margin-bottom: 1.8rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--deep-amber);
+    }
+
+    /* ── STAGE DIRECTIONS ── */
+    .direction {
+      font-style: italic;
+      color: var(--ash);
+      font-size: 0.95rem;
+      margin: 1.2rem 0;
+      padding-left: 0;
+    }
+
+    /* ── DIALOGUE ── */
+    .speech {
+      margin: 1.4rem 0;
+    }
+
+    .speaker {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 0.9rem;
+      letter-spacing: 0.18em;
+      color: var(--flame-tip);
+      text-shadow: 0 0 10px var(--amber);
+      margin-bottom: 0.2rem;
+    }
+
+    .line {
+      color: var(--cream);
+      font-size: 1.05rem;
+      padding-left: 0;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      margin-top: 5rem;
+      padding-top: 2rem;
+      border-top: 1px solid var(--ember);
+      font-size: 0.9rem;
+    }
+
+    footer a {
+      color: var(--ash);
+      text-decoration: none;
+      letter-spacing: 0.05em;
+      transition: color 0.2s;
+    }
+
+    footer a:hover {
+      color: var(--flame-tip);
+    }
+
+    hr.scene-break {
+      border: none;
+      border-top: 1px solid var(--ember);
+      margin: 3rem 0 0;
+      opacity: 0.5;
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+
+    <header>
+      <h1>THE HAZING</h1>
+      <p class="subtitle">A Play</p>
+      <p class="cast-heading">Cast</p>
+      <ul class="cast">
+        <li>The First Student</li>
+        <li>The New Student</li>
+        <li>The Other Students</li>
+      </ul>
+    </header>
+
+    <!-- SCENE ONE -->
+    <section class="scene">
+      <h2 class="scene-heading">Scene One</h2>
+
+      <p class="direction">(The bedroom of the First Student and the New Student. It is evening. The room is lit by a single lamp. The New Student sits on a chair. The First Student stands behind him, holding a hood.)</p>
+
+      <p class="direction">(The New Student turns. The First Student places the hood over his head. The Other Students enter, take hold of the New Student, and lead him out. The First Student follows.)</p>
+    </section>
+
+    <hr class="scene-break">
+
+    <!-- SCENE TWO -->
+    <section class="scene">
+      <h2 class="scene-heading">Scene Two</h2>
+
+      <p class="direction">(Outside the Institute. A small fire burns. The students arrive.)</p>
+
+      <p class="direction">(The Other Students tie the New Student's hands behind his back.)</p>
+
+      <div class="speech">
+        <p class="speaker">The Other Students</p>
+        <p class="line">Kneel!</p>
+      </div>
+
+      <p class="direction">(The New Student coughs and kneels. The First Student removes the hood.)</p>
+
+      <div class="speech">
+        <p class="speaker">The First Student</p>
+        <p class="line">Your mother is a democrat.</p>
+      </div>
+
+      <div class="speech">
+        <p class="speaker">The Other Students</p>
+        <p class="line">A democrat.</p>
+      </div>
+
+      <p class="direction">(The New Student clears his throat.)</p>
+
+      <div class="speech">
+        <p class="speaker">The New Student</p>
+        <p class="line">For now.</p>
+      </div>
+
+      <div class="speech">
+        <p class="speaker">The First Student</p>
+        <p class="line">Are you a democrat?</p>
+      </div>
+
+      <div class="speech">
+        <p class="speaker">The New Student</p>
+        <p class="line">I am.</p>
+      </div>
+
+      <p class="direction">(Some of the Other Students kick him.)</p>
+
+      <div class="speech">
+        <p class="speaker">The First Student</p>
+        <p class="line">You are despicable.</p>
+      </div>
+
+      <div class="speech">
+        <p class="speaker">The Other Students</p>
+        <p class="line">Despicable.</p>
+      </div>
+
+      <div class="speech">
+        <p class="speaker">The First Student</p>
+        <p class="line">Kick him more.</p>
+      </div>
+
+      <p class="direction">(The Other Students comply.)</p>
+
+      <p class="direction">(The First Student takes a burning piece of wood from the fire and holds it before the New Student's eyes.)</p>
+
+      <div class="speech">
+        <p class="speaker">The First Student</p>
+        <p class="line">Shall we make you see?</p>
+      </div>
+
+      <div class="speech">
+        <p class="speaker">The Other Students</p>
+        <p class="line">Make him see.</p>
+      </div>
+
+      <p class="direction">(The New Student closes his eyes. The First Student briefly touches his forehead with a burning piece of wood.)</p>
+
+      <div class="speech">
+        <p class="speaker">The New Student</p>
+        <p class="line">Ouch.</p>
+      </div>
+
+      <div class="speech">
+        <p class="speaker">The Other Students</p>
+        <p class="line">Ouch! Ouch!</p>
+      </div>
+
+      <div class="speech">
+        <p class="speaker">The First Student</p>
+        <p class="line">We have something to drink for you.</p>
+      </div>
+
+      <p class="direction">(Some of the Other Students unzip their trousers.)</p>
+
+      <div class="speech">
+        <p class="speaker">The New Student</p>
+        <p class="line">Please not.</p>
+      </div>
+
+      <div class="speech">
+        <p class="speaker">The First Student</p>
+        <p class="line">Say please again.</p>
+      </div>
+
+      <div class="speech">
+        <p class="speaker">The New Student</p>
+        <p class="line">Please!</p>
+      </div>
+
+      <div class="speech">
+        <p class="speaker">The First Student</p>
+        <p class="line">We shall have mercy then.</p>
+      </div>
+
+      <div class="speech">
+        <p class="speaker">The Other Students</p>
+        <p class="line">No!</p>
+      </div>
+
+      <div class="speech">
+        <p class="speaker">The First Student</p>
+        <p class="line">Then bring it out.</p>
+      </div>
+
+      <p class="direction">(One of the Other Students hands the First Student a cushion.)</p>
+
+      <div class="speech">
+        <p class="speaker">The First Student</p>
+        <p class="line">Poke him! With the soft cushion!</p>
+      </div>
+    </section>
+
+    <hr class="scene-break">
+
+    <!-- SCENE THREE -->
+    <section class="scene">
+      <h2 class="scene-heading">Scene Three</h2>
+
+      <p class="direction">(The bedroom of the First Student and the New Student. It is later. They sit side by side on one of the beds.)</p>
+
+      <div class="speech">
+        <p class="speaker">The New Student</p>
+        <p class="line">The chief weapon is surprise.</p>
+      </div>
+
+      <div class="speech">
+        <p class="speaker">The First Student</p>
+        <p class="line">It is.</p>
+      </div>
+
+      <p class="direction">(He lays his left arm on the New Student's shoulder.)</p>
+    </section>
+
+    <footer>
+      <a href="https://steffenhuck.github.io">steffen huck</a>
+    </footer>
+
+  </div>
+</body>
+</html>
